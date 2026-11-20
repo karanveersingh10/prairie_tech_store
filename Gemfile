@@ -57,3 +57,6 @@ group :test do
 end
 
 gem "stripe", "~> 21.1"
+
+gem "faker", "~> 3.6"
+gem "kaminari"

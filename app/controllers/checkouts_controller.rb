@@ -2,37 +2,66 @@ class CheckoutsController < ApplicationController
   def show
     @cart = session[:cart] || {}
     @products = Product.where(id: @cart.keys)
-    redirect_to cart_path, alert: "Your cart is empty." if @products.empty?
+    @provinces = Province.order(:name)
+
+    if @products.empty?
+      redirect_to cart_path, alert: "Your cart is empty."
+      return
+    end
+
+    @province_record = Province.find_by(name: params[:province]) ||
+                       current_customer&.province ||
+                       Province.find_by!(name: "Manitoba")
+
+    @tax_rate = @province_record.total_tax_rate
     @subtotal = @products.sum { |p| p.current_price * @cart[p.id.to_s].to_i }
-    @tax = (@subtotal * BigDecimal("0.12")).round(2)
+    @tax = (@subtotal * @tax_rate).round(2)
     @total = @subtotal + @tax
   end
 
   def create
     cart = session[:cart] || {}
     products = Product.where(id: cart.keys)
+    province_record = Province.find_by(id: params[:province_id])
 
     if products.empty?
       redirect_to cart_path, alert: "Your cart is empty."
       return
     end
 
+    unless province_record
+      redirect_to checkout_path, alert: "Please select a valid province."
+      return
+    end
+
     subtotal = products.sum { |p| p.current_price * cart[p.id.to_s].to_i }
-    tax = (subtotal * BigDecimal("0.12")).round(2)
+    tax_rate = province_record.total_tax_rate
+    tax = (subtotal * tax_rate).round(2)
 
     Order.transaction do
+      if customer_signed_in?
+        current_customer.update!(
+          full_name: params[:customer_name],
+          address: params[:address],
+          city: params[:city],
+          postal_code: params[:postal_code],
+          province: province_record
+        )
+      end
+
       @order = Order.create!(
         customer_name: params[:customer_name],
         email: params[:email],
         address: params[:address],
         city: params[:city],
-        province: params[:province],
+        province: province_record.name,
         postal_code: params[:postal_code],
         subtotal: subtotal,
         tax: tax,
+        tax_rate: tax_rate,
         total: subtotal + tax,
         status: "pending",
-        customer: (customer_signed_in? ? current_customer : nil)
+        customer: customer_signed_in? ? current_customer : nil
       )
 
       products.each do |product|

@@ -18,3 +18,13 @@
 
   <%= link_to "Continue Shopping", root_path, class: "product-button" %>
 </div>
+
+<% if @order.payment_status == "pending" %>
+  <%= button_to "Pay Securely with Stripe",
+      pay_order_path(@order, token: @order.checkout_token),
+      method: :post, class: "product-button" %>
+<% elsif @order.payment_status == "paid" %>
+  <p>Payment successful. Thank you for your order!</p>
+<% else %>
+  <p>Payment status: <%= @order.payment_status %></p>
+<% end %>

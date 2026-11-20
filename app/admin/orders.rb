@@ -5,6 +5,7 @@ ActiveAdmin.register Order do
   filter :customer_name
   filter :email
   filter :status
+  filter :payment_status
   filter :created_at
 
   index do
@@ -16,6 +17,7 @@ ActiveAdmin.register Order do
       number_to_currency(order.total)
     end
     column :status
+    column :payment_status
     column :created_at
     actions
   end
@@ -29,33 +31,29 @@ ActiveAdmin.register Order do
       row :city
       row :province
       row :postal_code
-      row :subtotal do |order|
-        number_to_currency(order.subtotal)
-      end
-      row :tax do |order|
-        number_to_currency(order.tax)
-      end
-      row :total do |order|
-        number_to_currency(order.total)
-      end
+      row(:subtotal) { |o| number_to_currency(o.subtotal) }
+      row(:tax) { |o| number_to_currency(o.tax) }
+      row(:tax_rate) { |o| number_to_percentage(o.tax_rate.to_d * 100, precision: 3) }
+      row(:total) { |o| number_to_currency(o.total) }
       row :status
+      row :payment_status
+      row :stripe_session_id
+      row :stripe_payment_intent_id
       row :created_at
     end
 
     panel "Ordered Products" do
       table_for order.order_items do
-        column("Product") { |item| item.product.name }
+        column("Product") { |item| item.product&.name || "Product unavailable" }
         column :quantity
-        column("Unit Price") { |item| number_to_currency(item.unit_price) }
-        column("Line Total") do |item|
-          number_to_currency(item.quantity * item.unit_price)
-        end
+        column("Saved Unit Price") { |item| number_to_currency(item.unit_price) }
+        column("Line Total") { |item| number_to_currency(item.quantity * item.unit_price) }
       end
     end
   end
 
   form do |f|
-    f.inputs "Update Order Status" do
+    f.inputs "Order Fulfilment Status" do
       f.input :status, as: :select,
               collection: %w[pending processing shipped completed cancelled]
     end

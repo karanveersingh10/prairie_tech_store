@@ -17,19 +17,15 @@ class ProductsController < ApplicationController
     when "sale"
       @products = @products.where.not(sale_price: nil)
                            .where("sale_price < current_price")
-    when "recent"
+    when "new"
       @products = @products.where(created_at: 3.days.ago..Time.current)
+    when "updated"
+      @products = @products.where(updated_at: 3.days.ago..Time.current)
+                           .where("created_at < ?", 3.days.ago)
     end
 
     @products = @products.order(:name)
-
-    @per_page = 6
-    @total_products = @products.count
-    @total_pages = [(@total_products.to_f / @per_page).ceil, 1].max
-    requested_page = params[:page].to_i
-    @current_page = [[requested_page, 1].max, @total_pages].min
-
-    @products = @products.offset((@current_page - 1) * @per_page).limit(@per_page)
+    @products = @products.page(params[:page]).per(6)
   end
 
   def show

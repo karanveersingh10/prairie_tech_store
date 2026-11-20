@@ -1,10 +1,17 @@
-<div class="container">
+<div class="container page-content">
   <h1><%= @page&.title || "Contact Us" %></h1>
-  <p><%= @page&.content %></p>
+
+  <div class="page-text">
+    <%= simple_format(@page&.content) %>
+  </div>
+
   <% if @page %>
-    <p><strong>Email:</strong> <%= @page.email %></p>
-    <p><strong>Phone:</strong> <%= @page.phone %></p>
-    <p><strong>Address:</strong> <%= @page.address %></p>
+    <div class="contact-details">
+      <p><strong>Email:</strong> <%= mail_to @page.email %></p>
+      <p><strong>Phone:</strong> <%= @page.phone %></p>
+      <p><strong>Address:</strong> <%= @page.address %></p>
+    </div>
   <% end %>
-  <%= link_to "Continue Shopping", root_path %>
+
+  <%= link_to "Continue Shopping", root_path, class: "btn btn-primary" %>
 </div>

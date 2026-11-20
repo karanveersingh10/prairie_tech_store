@@ -3,4 +3,5 @@ class Customer < ApplicationRecord
          :recoverable, :rememberable, :validatable
 
   has_many :orders, dependent: :nullify
+  belongs_to :province, optional: true
 end

@@ -43,9 +43,21 @@
     <% end %>
 
     <div class="product-filters">
-      <%= link_to "All Products", products_path, class: "product-button" %>
-      <%= link_to "On Sale", products_path(request.query_parameters.merge(filter: "sale", page: nil)), class: "product-button" %>
-      <%= link_to "Recently Added", products_path(request.query_parameters.merge(filter: "recent", page: nil)), class: "product-button" %>
+      <%= link_to "All Products",
+          products_path,
+          class: "product-button" %>
+
+      <%= link_to "On Sale",
+          products_path(request.query_parameters.merge(filter: "sale", page: nil)),
+          class: "product-button" %>
+
+      <%= link_to "New Products",
+          products_path(request.query_parameters.merge(filter: "new", page: nil)),
+          class: "product-button" %>
+
+      <%= link_to "Recently Updated",
+          products_path(request.query_parameters.merge(filter: "updated", page: nil)),
+          class: "product-button" %>
     </div>
 
     <% if params[:search].present? || params[:category_id].present? %>
@@ -78,8 +90,15 @@
 
             <p><%= product.description %></p>
 
-            <h4>
-              <%= number_to_currency(product.current_price) %>
+            <h4 class="product-price">
+              <% if product.sale_price.present? &&
+                    product.sale_price < product.current_price %>
+                <del><%= number_to_currency(product.current_price) %></del>
+                <strong><%= number_to_currency(product.sale_price) %></strong>
+                <span class="sale-badge">SALE</span>
+              <% else %>
+                <%= number_to_currency(product.current_price) %>
+              <% end %>
             </h4>
 
             <%= link_to "View Details",
@@ -90,31 +109,6 @@
       <% end %>
     </div>
 
-    <% if @total_pages > 1 %>
-      <nav class="pagination" aria-label="Product pages">
-
-        <% if @current_page > 1 %>
-          <%= link_to "Previous",
-              products_path(request.query_parameters.merge(page: @current_page - 1)),
-              class: "pagination-link" %>
-        <% end %>
-
-        <% (1..@total_pages).each do |page| %>
-          <%= link_to page,
-              products_path(request.query_parameters.merge(page: page)),
-              class: "pagination-link #{'active' if page == @current_page}" %>
-        <% end %>
-
-        <% if @current_page < @total_pages %>
-          <%= link_to "Next",
-              products_path(request.query_parameters.merge(page: @current_page + 1)),
-              class: "pagination-link" %>
-        <% end %>
-
-      </nav>
-    <% end %>
-
+    <%= paginate @products %>
   </section>
 </div>
-
-

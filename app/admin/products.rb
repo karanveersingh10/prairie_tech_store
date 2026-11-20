@@ -7,7 +7,8 @@ ActiveAdmin.register Product do
                 :stock_quantity,
                 :active,
                 :category_id,
-                :image
+                :image,
+                :remove_image
 
   index do
     selectable_column
@@ -48,6 +49,7 @@ ActiveAdmin.register Product do
       f.input :category
       f.input :active
       f.input :image, as: :file
+      f.input :remove_image, as: :boolean, label: 'Remove current image'
 
       if f.object.image.attached?
         li do

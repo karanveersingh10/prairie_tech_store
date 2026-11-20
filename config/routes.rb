@@ -21,4 +21,6 @@ Rails.application.routes.draw do
 
   get "about", to: "pages#about"
   get "contact", to: "pages#contact"
+  post "orders/:order_id/pay", to: "payments#create", as: :pay_order
+  post "stripe/webhook", to: "payments#webhook", as: :stripe_webhook
 end

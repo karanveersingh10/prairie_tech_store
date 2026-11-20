@@ -9,6 +9,14 @@ class Product < ApplicationRecord
     attachable.variant :large, resize_to_limit: [1000, 1000]
   end
 
+  attr_accessor :remove_image
+
+  after_save :purge_image_if_requested
+
+  def purge_image_if_requested
+    image.purge_later if remove_image == '1' && image.attached?
+  end
+
   validates :sku, presence: true, uniqueness: true
   validates :name, presence: true
   validates :description, presence: true
