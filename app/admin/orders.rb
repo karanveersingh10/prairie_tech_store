@@ -1,62 +1,62 @@
-ActiveAdmin.register Order do
-  permit_params :status
 
-  filter :id
-  filter :customer_name
-  filter :email
-  filter :status
-  filter :payment_status
-  filter :created_at
+ActiveAdmin.register Order do
+  permit_params :customer_id,
+                :customer_name,
+                :email,
+                :address,
+                :city,
+                :province,
+                :postal_code,
+                :subtotal,
+                :tax,
+                :total,
+                :tax_rate,
+                :status,
+                :payment_status
 
   index do
     selectable_column
     id_column
     column :customer_name
     column :email
-    column :total do |order|
-      number_to_currency(order.total)
-    end
+    column :total
     column :status
     column :payment_status
+
+    column :order_items do |order|
+      order.order_items.count
+    end
+
     column :created_at
     actions
   end
 
+  filter :customer_name
+  filter :email
+  filter :status
+  filter :payment_status
+
   show do
     attributes_table do
-      row :id
       row :customer_name
       row :email
       row :address
       row :city
       row :province
       row :postal_code
-      row(:subtotal) { |o| number_to_currency(o.subtotal) }
-      row(:tax) { |o| number_to_currency(o.tax) }
-      row(:tax_rate) { |o| number_to_percentage(o.tax_rate.to_d * 100, precision: 3) }
-      row(:total) { |o| number_to_currency(o.total) }
+      row :subtotal
+      row :tax
+      row :total
       row :status
       row :payment_status
-      row :stripe_session_id
-      row :stripe_payment_intent_id
-      row :created_at
     end
 
-    panel "Ordered Products" do
-      table_for order.order_items do
-        column("Product") { |item| item.product&.name || "Product unavailable" }
+    panel "Order Items" do
+      table_for resource.order_items do
+        column :product
         column :quantity
-        column("Saved Unit Price") { |item| number_to_currency(item.unit_price) }
-        column("Line Total") { |item| number_to_currency(item.quantity * item.unit_price) }
+        column :unit_price
       end
     end
-  end
-
-  form do |f|
-    f.inputs "Order Fulfilment Status" do
-      f.input :status, as: :select,
-              collection: %w[pending processing shipped completed cancelled]
-    end
-    f.actions
   end
 end

@@ -26,7 +26,9 @@ grep -R "resources :abouts\|resources :contacts" config/routes.rb
 grep -R "About\|Contact\|about\|contact" app/admin config/routes.rb
 
 #Seed-
-bin/rails runner 'puts "Products: #{Product.count}"; puts "Categories: #{Category.count}"; Category.includes(:products).each { |c| puts "#{c.name}: #{c.products.count} products" }'
+bin/rails runner 'puts "Categories: #{Category.count}"; puts "Products: #{Product.count}"'
+
+Category.includes(:products).each { |c| puts "#{c.name}: #{c.products.count} products" }'
 
 #To locate script
 echo "===== POSSIBLE DATA FILES ====="
@@ -44,3 +46,7 @@ find lib db -type f
 # API 
 bin/rails runner 'load "lib/import_products_from_api.rb"'
 bin/rails runner 'puts Product.where("sku LIKE ?", "API-DJ-%").count'
+
+# 2
+cd ~/prairie_tech_store
+bin/rails server

@@ -1,41 +1,56 @@
+
 <!DOCTYPE html>
 <html>
   <head>
     <title><%= content_for(:title) || "Prairie Tech Store" %></title>
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="apple-mobile-web-app-capable" content="yes">
+
     <%= csrf_meta_tags %>
     <%= csp_meta_tag %>
-
     <%= yield :head %>
 
     <link rel="manifest" href="/manifest.json">
     <link rel="icon" href="/icon.png" type="image/png">
     <link rel="icon" href="/icon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/icon.png">
+
     <%= stylesheet_link_tag "application", "data-turbo-track": "reload" %>
     <%= javascript_importmap_tags %>
   </head>
 
   <body>
+    <!-- CUSTOMER ACCOUNT NAV -->
+    <div class="account-menu">
+      <% if customer_signed_in? %>
+        <span>Welcome, <%= current_customer.email %></span>
+        <%= link_to "My Orders", my_orders_path %>
+        <%= button_to "Sign Out", destroy_customer_session_path, method: :delete %>
+      <% else %>
+        <%= link_to "Sign In", new_customer_session_path %>
+        <%= link_to "Create Account", new_customer_registration_path %>
+      <% end %>
 
-<!-- CUSTOMER ACCOUNT NAV -->
-<div class="account-menu">
-  <% if customer_signed_in? %>
-    <span>Welcome, <%= current_customer.email %></span>
-    <%= link_to "My Orders", my_orders_path %>
-    <%= button_to "Sign Out", destroy_customer_session_path, method: :delete %>
-  <% else %>
-    <%= link_to "Sign In", new_customer_session_path %>
-    <%= link_to "Create Account", new_customer_registration_path %>
-  <% end %>
-  <%= link_to "🛒 Shopping Cart", cart_path %>
-</div>
-<!-- END CUSTOMER ACCOUNT NAV -->
+      <%= link_to "🛒 Shopping Cart", cart_path %>
+    </div>
+    <!-- END CUSTOMER ACCOUNT NAV -->
+
+    <!-- FLASH MESSAGES -->
+    <div class="flash-messages">
+      <% flash.each do |type, message| %>
+        <div class="alert alert-<%= type == "error" ? "danger" : type %> alert-dismissible fade show m-3" role="alert">
+          <%= message %>
+          <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+      <% end %>
+    </div>
+    <!-- END FLASH MESSAGES -->
 
     <%= yield %>
-  
-      <%= link_to "🛒 Cart (#{(session[:cart] || {}).values.sum(&:to_i)})", cart_path, class: "cart-nav-link" %>
 
-</body>
+    <!-- CART SESSION COUNT -->
+    <%= link_to "🛒 Cart (#{(session[:cart] || {}).values.sum(&:to_i)})",
+                cart_path,
+                class: "cart-nav-link" %>
+  </body>
 </html>

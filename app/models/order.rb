@@ -1,13 +1,18 @@
+
 class Order < ApplicationRecord
   belongs_to :customer, optional: true
   has_many :order_items, dependent: :destroy
+  has_many :products, through: :order_items
 
   validates :customer_name, :email, :address, :city,
             :province, :postal_code, presence: true
+
   validates :subtotal, :tax, :total,
             numericality: { greater_than_or_equal_to: 0 }
+
   validates :status,
             inclusion: { in: %w[pending processing shipped completed cancelled] }
+
   validates :payment_status,
             inclusion: { in: %w[pending paid failed refunded] },
             allow_nil: true
@@ -21,7 +26,7 @@ class Order < ApplicationRecord
   end
 
   def self.ransackable_associations(_auth_object = nil)
-    %w[customer order_items]
+    %w[customer order_items products]
   end
 
   private

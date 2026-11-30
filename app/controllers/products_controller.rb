@@ -1,3 +1,4 @@
+
 class ProductsController < ApplicationController
   def index
     @categories = Category.all
@@ -11,7 +12,9 @@ class ProductsController < ApplicationController
       )
     end
 
-    @products = @products.where(category_id: params[:category_id]) if params[:category_id].present?
+    if params[:category_id].present?
+      @products = @products.where(category_id: params[:category_id])
+    end
 
     case params[:filter]
     when "sale"
@@ -24,8 +27,7 @@ class ProductsController < ApplicationController
                            .where("created_at < ?", 3.days.ago)
     end
 
-    @products = @products.order(:name)
-    @products = @products.page(params[:page]).per(6)
+    @products = @products.order(:name).page(params[:page]).per(6)
   end
 
   def show

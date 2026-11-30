@@ -351,3 +351,20 @@ body {
   padding: 8px 14px;
   cursor: pointer;
 }
+.breadcrumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 20px;
+  font-size: 14px;
+  color: #666;
+
+  a {
+    color: #17345c;
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}

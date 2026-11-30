@@ -69,44 +69,7 @@
     <% end %>
 
     <div class="product-grid">
-      <% @products.each do |product| %>
-        <article class="product-card">
-          <div class="product-placeholder">
-            <% if product.image.attached? %>
-              <%= image_tag product.image.variant(:thumb),
-                  alt: product.name,
-                  class: "product-image" %>
-            <% else %>
-              <span>TECH</span>
-            <% end %>
-          </div>
-
-          <div class="product-info">
-            <p class="product-category">
-              <%= product.category.name %>
-            </p>
-
-            <h3><%= product.name %></h3>
-
-            <p><%= product.description %></p>
-
-            <h4 class="product-price">
-              <% if product.sale_price.present? &&
-                    product.sale_price < product.current_price %>
-                <del><%= number_to_currency(product.current_price) %></del>
-                <strong><%= number_to_currency(product.sale_price) %></strong>
-                <span class="sale-badge">SALE</span>
-              <% else %>
-                <%= number_to_currency(product.current_price) %>
-              <% end %>
-            </h4>
-
-            <%= link_to "View Details",
-                product_path(product),
-                class: "product-button" %>
-          </div>
-        </article>
-      <% end %>
+      <%= render partial: "product", collection: @products %>
     </div>
 
     <%= paginate @products %>

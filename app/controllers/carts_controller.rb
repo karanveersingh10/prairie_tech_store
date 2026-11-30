@@ -1,14 +1,17 @@
+
 class CartsController < ApplicationController
   before_action :initialize_cart
 
   def show
     @products = Product.where(id: @cart.keys)
+
     @cart_items = @products.map do |product|
       {
         product: product,
         quantity: @cart[product.id.to_s].to_i
       }
     end
+
     @subtotal = @cart_items.sum do |item|
       item[:product].current_price * item[:quantity]
     end
@@ -59,6 +62,7 @@ class CartsController < ApplicationController
   def remove
     @cart.delete(params[:product_id].to_s)
     session[:cart] = @cart
+
     redirect_to cart_path, notice: "Product removed from cart."
   end
 
@@ -70,6 +74,7 @@ class CartsController < ApplicationController
   private
 
   def initialize_cart
-    @cart = session[:cart] ||= {}
+    session[:cart] ||= {}
+    @cart = session[:cart]
   end
 end
