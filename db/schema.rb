@@ -11,6 +11,9 @@
 # It's strongly recommended that you check this file into your version control system.
 
 ActiveRecord::Schema[7.2].define(version: 2026_11_20_025720) do
+  # These are extensions that must be enabled in order to support this database
+  enable_extension "plpgsql"
+
   create_table "about_pages", force: :cascade do |t|
     t.string "title"
     t.text "content"
@@ -22,9 +25,9 @@ ActiveRecord::Schema[7.2].define(version: 2026_11_20_025720) do
     t.string "namespace"
     t.text "body"
     t.string "resource_type"
-    t.integer "resource_id"
+    t.bigint "resource_id"
     t.string "author_type"
-    t.integer "author_id"
+    t.bigint "author_id"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["author_type", "author_id"], name: "index_active_admin_comments_on_author"
@@ -73,7 +76,7 @@ ActiveRecord::Schema[7.2].define(version: 2026_11_20_025720) do
   end
 
   create_table "cart_items", force: :cascade do |t|
-    t.integer "product_id", null: false
+    t.bigint "product_id", null: false
     t.integer "quantity"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
@@ -105,7 +108,7 @@ ActiveRecord::Schema[7.2].define(version: 2026_11_20_025720) do
     t.datetime "remember_created_at"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
-    t.integer "province_id"
+    t.bigint "province_id"
     t.string "full_name"
     t.text "address"
     t.string "city"
@@ -116,8 +119,8 @@ ActiveRecord::Schema[7.2].define(version: 2026_11_20_025720) do
   end
 
   create_table "order_items", force: :cascade do |t|
-    t.integer "order_id", null: false
-    t.integer "product_id", null: false
+    t.bigint "order_id", null: false
+    t.bigint "product_id", null: false
     t.integer "quantity"
     t.decimal "unit_price"
     t.datetime "created_at", null: false
@@ -139,7 +142,7 @@ ActiveRecord::Schema[7.2].define(version: 2026_11_20_025720) do
     t.string "status"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
-    t.integer "customer_id"
+    t.bigint "customer_id"
     t.decimal "tax_rate"
     t.string "payment_status", default: "pending"
     t.string "stripe_session_id"
@@ -150,7 +153,7 @@ ActiveRecord::Schema[7.2].define(version: 2026_11_20_025720) do
   end
 
   create_table "products", force: :cascade do |t|
-    t.integer "category_id", null: false
+    t.bigint "category_id", null: false
     t.string "sku"
     t.string "name"
     t.text "description"
