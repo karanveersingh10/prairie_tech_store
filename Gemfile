@@ -2,6 +2,7 @@
 source "https://rubygems.org"
 
 gem "rails", "~> 7.2.4"
+gem "cgi", ">= 0.3.3"
 gem "devise"
 gem "activeadmin"
 gem "sassc-rails"

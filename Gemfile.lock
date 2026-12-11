@@ -412,6 +412,7 @@ DEPENDENCIES
   bootstrap (~> 5.3)
   brakeman
   capybara
+  cgi (>= 0.3.3)
   debug
   devise
   error_highlight (>= 0.4.0)
