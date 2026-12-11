@@ -5,9 +5,9 @@ class Product < ApplicationRecord
   has_many :orders, through: :order_items
 
   has_one_attached :image do |attachable|
-    attachable.variant :thumb, resize_to_limit: [150, 150]
-    attachable.variant :medium, resize_to_limit: [500, 500]
-    attachable.variant :large, resize_to_limit: [1000, 1000]
+    attachable.variant :thumb, resize_to_limit: [ 150, 150 ]
+    attachable.variant :medium, resize_to_limit: [ 500, 500 ]
+    attachable.variant :large, resize_to_limit: [ 1000, 1000 ]
   end
 
   attr_accessor :remove_image

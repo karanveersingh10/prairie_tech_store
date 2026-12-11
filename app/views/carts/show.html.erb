@@ -1,4 +1,5 @@
 <div class="store-container">
+  <%= render "shared/breadcrumbs", items: [["Home", root_path], ["Shopping Cart", nil]] %>
   <h1>Shopping Cart</h1>
 
   <% if @cart_items.empty? %>

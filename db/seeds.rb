@@ -107,17 +107,17 @@ products = [
 
 # Generate 90 additional products across the four categories.
 generated_products = {
-  "Laptops" => ["Dell", "Lenovo", "HP", "Acer", "ASUS", "Apple"],
-  "Monitors" => ["Samsung", "LG", "Dell", "Acer", "ASUS", "BenQ"],
-  "Keyboards" => ["Logitech", "Corsair", "Razer", "Keychron", "SteelSeries", "Microsoft"],
-  "Accessories" => ["Anker", "Logitech", "Samsung", "Belkin", "TP-Link", "Kingston"]
+  "Laptops" => [ "Dell", "Lenovo", "HP", "Acer", "ASUS", "Apple" ],
+  "Monitors" => [ "Samsung", "LG", "Dell", "Acer", "ASUS", "BenQ" ],
+  "Keyboards" => [ "Logitech", "Corsair", "Razer", "Keychron", "SteelSeries", "Microsoft" ],
+  "Accessories" => [ "Anker", "Logitech", "Samsung", "Belkin", "TP-Link", "Kingston" ]
 }
 
 product_types = {
-  "Laptops" => ["Business Laptop", "Pro Laptop", "Slim Laptop", "Student Laptop"],
-  "Monitors" => ["Full HD Monitor", "4K Monitor", "Gaming Monitor", "IPS Monitor"],
-  "Keyboards" => ["Wireless Keyboard", "Mechanical Keyboard", "RGB Keyboard", "Compact Keyboard"],
-  "Accessories" => ["USB-C Hub", "Wireless Mouse", "Portable SSD", "Webcam", "Laptop Stand", "USB Adapter"]
+  "Laptops" => [ "Business Laptop", "Pro Laptop", "Slim Laptop", "Student Laptop" ],
+  "Monitors" => [ "Full HD Monitor", "4K Monitor", "Gaming Monitor", "IPS Monitor" ],
+  "Keyboards" => [ "Wireless Keyboard", "Mechanical Keyboard", "RGB Keyboard", "Compact Keyboard" ],
+  "Accessories" => [ "USB-C Hub", "Wireless Mouse", "Portable SSD", "Webcam", "Laptop Stand", "USB Adapter" ]
 }
 
 index = 1

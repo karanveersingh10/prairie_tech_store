@@ -4,8 +4,8 @@ Rails.application.routes.draw do
   ActiveAdmin.routes(self)
   root "products#index"
 
-  resources :categories, only: [:show]
-  resources :products, only: [:index, :show]
+  resources :categories, only: [ :show ]
+  resources :products, only: [ :index, :show ]
 
   get "cart", to: "carts#show", as: :cart
   post "cart/add/:product_id", to: "carts#add", as: :add_to_cart

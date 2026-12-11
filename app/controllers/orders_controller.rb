@@ -1,5 +1,5 @@
 class OrdersController < ApplicationController
-  before_action :authenticate_customer!, only: [:index]
+  before_action :authenticate_customer!, only: [ :index ]
 
   def index
     @orders = current_customer.orders.order(created_at: :desc)

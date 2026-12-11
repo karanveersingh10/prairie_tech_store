@@ -22,15 +22,15 @@ class PaymentsController < ApplicationController
 
     stripe_session = Stripe::Checkout::Session.create(
       mode: "payment",
-      payment_method_types: ["card"],
-      line_items: [{
+      payment_method_types: [ "card" ],
+      line_items: [ {
         quantity: 1,
         price_data: {
           currency: "cad",
           unit_amount: (order.total * 100).round,
           product_data: { name: "Prairie Tech Store Order ##{order.id}" }
         }
-      }],
+      } ],
       metadata: { order_id: order.id.to_s },
       success_url: "#{order_url(order)}?token=#{order.checkout_token}&payment=success&session_id={CHECKOUT_SESSION_ID}",
       cancel_url: "#{order_url(order)}?token=#{order.checkout_token}"

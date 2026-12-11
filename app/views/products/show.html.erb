@@ -1,13 +1,7 @@
 
 <div class="store-container">
 
-  <nav class="breadcrumbs" aria-label="Breadcrumb">
-    <%= link_to "Home", root_path %>
-    <span>›</span>
-    <%= link_to @product.category.name, category_path(@product.category) %>
-    <span>›</span>
-    <span aria-current="page"><%= @product.name %></span>
-  </nav>
+  <%= render "shared/breadcrumbs", items: [["Home", root_path], [@product.category.name, category_path(@product.category)], [@product.name, nil]] %>
 
   <%= link_to "← Back to Store", root_path, class: "back-link" %>
   <%= link_to "View Shopping Cart", cart_path, class: "back-link" %>

@@ -1,4 +1,5 @@
 <div class="store-container">
+  <%= render "shared/breadcrumbs", items: [["Home", root_path], ["My Orders", nil]] %>
   <h1>My Order History</h1>
 
   <% if @orders.any? %>
