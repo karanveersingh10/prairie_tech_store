@@ -1,3 +1,4 @@
+
 <div class="store-container container py-4">
 
   <!-- HERO -->
@@ -16,21 +17,16 @@
 
     <div class="category-grid">
       <% @categories.each do |category| %>
-
         <%= link_to category_path(category), class: "category-card" do %>
-
           <div class="category-content">
             <h3><%= category.name %></h3>
-
             <p><%= category.description %></p>
           </div>
 
           <span class="category-link">
             Explore Category →
           </span>
-
         <% end %>
-
       <% end %>
     </div>
   </section>
@@ -55,7 +51,6 @@
           { class: "form-select" } %>
 
       <%= form.submit "Search", class: "btn btn-primary" %>
-
     <% end %>
 
     <div class="product-filters mb-4">
@@ -87,7 +82,7 @@
     <% end %>
 
     <div class="product-grid">
-      <%= render partial: "product", collection: @products %>
+      <%= render partial: "shared/product", collection: @products %>
     </div>
 
     <div class="mt-4">

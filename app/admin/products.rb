@@ -1,3 +1,4 @@
+
 ActiveAdmin.register Product do
   permit_params :sku,
                 :name,
@@ -44,7 +45,10 @@ ActiveAdmin.register Product do
       f.input :sku
       f.input :description
       f.input :brand
-      f.input :current_price
+
+      f.input :current_price,
+              input_html: { min: 0.01, step: 0.01 }
+
       f.input :stock_quantity
       f.input :category
       f.input :active
@@ -82,3 +86,4 @@ ActiveAdmin.register Product do
     end
   end
 end
+

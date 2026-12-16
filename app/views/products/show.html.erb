@@ -13,7 +13,21 @@
             alt: @product.name,
             class: "product-detail-photo" %>
       <% else %>
-        <span>PRODUCT IMAGE</span>
+        <% image_url = case @product.category.name.downcase
+          when /laptop/
+            "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=1000&q=80"
+          when /monitor|screen/
+            "https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?auto=format&fit=crop&w=1000&q=80"
+          when /keyboard/
+            "https://images.unsplash.com/photo-1587829741301-dc798b83add3?auto=format&fit=crop&w=1000&q=80"
+          when /accessor/
+            "https://images.unsplash.com/photo-1504274066651-8d31a536b11a?auto=format&fit=crop&w=1000&q=80"
+          else
+            "https://images.unsplash.com/photo-1498049794561-7780e7231661?auto=format&fit=crop&w=1000&q=80"
+          end %>
+        <%= image_tag image_url,
+            alt: @product.name,
+            class: "product-detail-photo" %>
       <% end %>
     </div>
 

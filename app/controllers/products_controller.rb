@@ -20,14 +20,16 @@ class ProductsController < ApplicationController
     when "sale"
       @products = @products.where.not(sale_price: nil)
                            .where("sale_price < current_price")
+                           .order(:name)
     when "new"
-      @products = @products.where(created_at: 3.days.ago..Time.current)
+      @products = @products.order(created_at: :desc)
     when "updated"
-      @products = @products.where(updated_at: 3.days.ago..Time.current)
-                           .where("created_at < ?", 3.days.ago)
+      @products = @products.order(updated_at: :desc)
+    else
+      @products = @products.order(:name)
     end
 
-    @products = @products.order(:name).page(params[:page]).per(6)
+    @products = @products.page(params[:page]).per(6)
   end
 
   def show

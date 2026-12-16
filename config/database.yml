@@ -80,6 +80,4 @@ test:
 #
 production:
   <<: *default
-  database: prairie_tech_store_production
-  username: prairie_tech_store
-  password: <%= ENV["PRAIRIE_TECH_STORE_DATABASE_PASSWORD"] %>
+  url: <%= ENV["DATABASE_URL"] %>

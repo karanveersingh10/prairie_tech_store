@@ -1,14 +1,20 @@
-```erb
-<div class="store-container">
-  <%= render "shared/breadcrumbs", items: [["Home", root_path], [@category.name, nil]] %>
 
-  <h1><%= @category.name %></h1>
-  <p><%= @category.description %></p>
+<div class="container py-4">
+
+  <%= render "shared/breadcrumbs",
+      items: [
+        ["Home", root_path],
+        [@category.name, nil]
+      ] %>
+
+  <h1 class="mb-4"><%= @category.name %></h1>
+
+  <p class="mb-4"><%= @category.description %></p>
 
   <div class="product-grid">
     <% @products.each do |product| %>
-      <%= render "products/product", product: product %>
+      <%= render "shared/product", product: product %>
     <% end %>
   </div>
+
 </div>
-```

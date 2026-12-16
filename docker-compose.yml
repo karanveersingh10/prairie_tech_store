@@ -1,0 +1,33 @@
+
+services:
+  db:
+    image: postgres:16
+    container_name: prairie-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: prairie_password
+      POSTGRES_DB: prairie_tech_store_development
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  web:
+    build: .
+    container_name: prairie-tech-store
+    command: bash -c "bin/rails db:prepare && bin/rails server -b 0.0.0.0"
+    ports:
+      - "3000:3000"
+    environment:
+      DATABASE_URL: postgres://postgres:prairie_password@db:5432/prairie_tech_store_development
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  postgres_data:
+
